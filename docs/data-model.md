@@ -40,3 +40,5 @@ so an answer saved earlier still shows the date that applied when it was written
 
 Fixed interface text (the decline sentence, suggested questions, not-found message and AMFI link) lives in
 `public/app.js`. Search hints and evidence in `data/sources.json` are build inputs, not entities.
+
+Both checked facts and automatic chunks are `SourcePassage` rows. An LLM-written answer cites exactly one of them.

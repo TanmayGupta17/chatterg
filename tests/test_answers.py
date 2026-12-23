@@ -1,8 +1,8 @@
 """Behaviour checks: right fact, polite decline, or an honest 'not found'."""
 import pytest
 
-from chatterg.answer import sentence_count
-from chatterg.db import load_seed
+from chatterg.db import latest_sources, load_chunks, load_seed
+from chatterg.llm import sentence_count
 
 ANSWERED = [
     ("What is an exit load?", "₹99 per unit"),
@@ -54,6 +54,8 @@ NOT_FOUND = [
     "how are mutual funds taxed",
     "who won the cricket world cup",
     "What is KYC?",
+    "expense ratio of parag parikh large cap fund",
+    "minimum redemption amount for flexi cap",  # only in the full document, so it needs the LLM
 ]
 
 
@@ -89,3 +91,35 @@ def test_source_data_follows_the_spec():
             assert sentence_count(passage["text"]) <= 3, passage["text"]
     for scheme in seed["schemes"]:
         assert any(scheme["name"] in s["schemes"] for s in seed["sources"])
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("what happens if a scheme is wound up", "In case of winding up"),
+    ("what is a hybrid fund", "Hybrid funds invest in a mix"),
+    ("what is a sectoral fund", "Sectoral fund invests"),
+    ("how do I nominate someone in the flexi cap fund", "nomination facility"),
+    ("what is the cut off time for liquid fund", "cut-off timings shall be observed"),
+    ("does the flexi cap fund invest in foreign stocks", "stocks listed on overseas exchanges"),
+    ("minimum redemption amount for flexi cap", "Minimum redemption amount"),
+    ("what is ASBA", "ASBA is a facility"),
+])
+def test_the_right_chunk_is_found(engine, question, expected):
+    assert engine.in_scope(question)
+    assert any(expected in c["text"] for c in engine.find_chunks(question))
+
+
+def test_chunks_of_one_scheme_never_reach_another(engine):
+    general_or_liquid = {"general", engine.find_schemes("parag parikh liquid fund")[0]}
+    assert {c["scheme"] for c in engine.find_chunks("what is the asset allocation of the liquid fund")} <= general_or_liquid
+
+
+def test_chunks_hold_no_performance_data_and_match_a_source():
+    import re
+
+    known = {(s["title"], s["lastUpdatedOn"]) for s in load_seed()["sources"]}
+    chunked = load_chunks()
+    assert {(c["title"], c["lastUpdatedOn"]) for c in chunked} <= known
+    assert len(chunked) == len(latest_sources(load_seed()["sources"])) - 1  # all but the factsheet
+    for source in chunked:
+        for chunk in source["chunks"]:
+            assert not re.search(r"CAGR|XIRR|since inception|past performance", chunk["text"], re.I), chunk["text"]

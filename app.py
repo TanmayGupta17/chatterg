@@ -1,18 +1,19 @@
 """ChatterG web app."""
 import logging
+import os
 import time
 from collections import defaultdict, deque
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from chatterg.answer import AnswerEngine
 from chatterg.db import SeedData
-from chatterg.llm import LLMWriter
+from chatterg.llm import LLMUnavailable, LLMWriter
 from chatterg.rules import has_personal_data
 from chatterg.search import PassageSearch
 from chatterg.store import new_id, open_store, valid_id
@@ -86,7 +87,10 @@ async def ask(body: Question, request: Request):
 
     from starlette.concurrency import run_in_threadpool
 
-    outcome = await run_in_threadpool(lambda: engine().answer(question))
+    try:
+        outcome = await run_in_threadpool(lambda: engine().answer(question))
+    except LLMUnavailable:
+        return error(503, "busy")
     if await request.is_disconnected():  # the user pressed Cancel
         return error(499, "cancelled")
     result = {
@@ -119,11 +123,21 @@ def read(id_: str):
     return to_view(result)
 
 
+@lru_cache(maxsize=1)
+def page_html() -> str:
+    """The page says who processes questions, so it needs to know whether an LLM is on."""
+    html = (ROOT / "chatterg" / "index.html").read_text(encoding="utf8")
+    if LLMWriter.from_env() is None:
+        return html
+    provider = "another AI service" if os.environ.get("LLM_BASE_URL") else "Google Gemini"
+    return html.replace("<body>", f'<body data-ai="{provider}">')
+
+
 @app.get("/")
 @app.get("/q/{id_}")
 def page(id_: str = ""):
-    return FileResponse(
-        ROOT / "chatterg" / "index.html",
+    return HTMLResponse(
+        page_html(),
         headers={
             "Content-Security-Policy": (
                 "default-src 'self'; style-src 'self' https://fonts.googleapis.com; "

@@ -9,13 +9,14 @@ import onnxruntime
 from chromadb.config import Settings
 from tokenizers import Tokenizer
 
-from .db import ROOT, latest_sources, make_id, passage_id, source_id
+from .db import ROOT, chunk_id, latest_sources, make_id, passage_id, source_id
 
 MODEL_DIR = ROOT / "data" / "model"
 INDEX_DIR = ROOT / "data" / "chroma"
 COLLECTION = "passages"
 GENERAL = "general"
 MAX_TOKENS = 256
+FACT, CHUNK = "fact", "chunk"  # checked by hand, or split automatically from the full document
 
 
 class Embedder:
@@ -54,13 +55,14 @@ def passage_scheme(source: dict, passage: dict) -> str:
     return make_id("scheme", names[0])
 
 
-def build_index(seed: dict, path: Path) -> int:
+def build_index(seed: dict, path: Path, chunked: list[dict] = ()) -> int:
     if path.exists():
         shutil.rmtree(path)
     collection = open_client(path).create_collection(
         COLLECTION, metadata={"hnsw:space": "cosine"}, embedding_function=None
     )
     ids, documents, metadatas, inputs = [], [], [], []
+    chunks = {source_id(c): c["chunks"] for c in chunked}
     for source in latest_sources(seed["sources"]):
         for passage in source["passages"]:
             ids.append(passage_id(source, passage))
@@ -70,10 +72,32 @@ def build_index(seed: dict, path: Path) -> int:
                     "sourceId": source_id(source),
                     "scheme": passage_scheme(source, passage),
                     "topic": passage["topic"],
+                    "kind": FACT,
+                    "about": source["title"],
                 }
             )
             # Search hints help matching only. They are never shown as an answer.
             inputs.append(f"{passage['searchHints']} {passage['text']}")
+        for chunk in chunks.get(source_id(source), []):
+            if len(source["schemes"]) > 1:
+                raise ValueError(f"{source['title']}: can't tell which scheme a chunk is about")
+            about = f"{source['title']}: {chunk['heading']}" if chunk["heading"] else source["title"]
+            ids.append(chunk_id(source, chunk))
+            documents.append(chunk["text"])
+            metadatas.append(
+                {
+                    "sourceId": source_id(source),
+                    "scheme": make_id("scheme", source["schemes"][0]) if source["schemes"] else GENERAL,
+                    "topic": "",
+                    "kind": CHUNK,
+                    "about": about,
+                }
+            )
+            # The scheme filter already picks the fund. Its name in the vector would drown out the topic.
+            topic_text = f"{chunk['heading']}\n{chunk['text']}"
+            for name in source["schemes"]:
+                topic_text = topic_text.replace(name, "the scheme")
+            inputs.append(topic_text)
     collection.add(ids=ids, documents=documents, metadatas=metadatas, embeddings=Embedder()(inputs))
     return len(ids)
 
@@ -86,11 +110,11 @@ class PassageSearch:
         self.collection = open_client(self.workdir).get_collection(COLLECTION, embedding_function=None)
         self.embed = Embedder()
 
-    def query(self, question: str, schemes: list[str], limit: int = 8) -> list[dict]:
+    def query(self, question: str, schemes: list[str], kind: str = FACT, limit: int = 8) -> list[dict]:
         found = self.collection.query(
             query_embeddings=self.embed([question]),
             n_results=limit,
-            where={"scheme": {"$in": schemes}},
+            where={"$and": [{"scheme": {"$in": schemes}}, {"kind": kind}]},
         )
         return [
             {"id": id_, "text": text, "score": 1 - distance, **meta}

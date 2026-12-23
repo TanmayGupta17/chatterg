@@ -40,10 +40,12 @@ OUT_OF_SCOPE = re.compile(
 
 OTHER_FUND_HOUSE = re.compile(
     r"\b(axis|sbi|hdfc|icici|nippon|kotak|mirae|quant|uti|tata|dsp|aditya birla|absl|franklin|motilal|edelweiss"
-    r"|canara|invesco|bandhan|hsbc|sundaram|baroda|zerodha|navi|groww (?!app)|mahindra|lic|jm|whiteoak|bajaj|union|pgim|360 one"
-    r"|large cap fund|arbitrage fund|dynamic asset allocation fund)\b",
+    r"|canara|invesco|bandhan|hsbc|sundaram|baroda|zerodha|navi|groww (?!app)|mahindra|lic|jm|whiteoak|bajaj|union|pgim|360 one)\b",
     re.I,
 )
+# PPFAS schemes that ChatterG has no sources for. The words are also general fund types.
+OTHER_PPFAS_SCHEME = re.compile(r"\b(large cap|arbitrage|dynamic asset allocation) fund\b", re.I)
+PPFAS = re.compile(r"\b(parag parikh|ppfas)\b", re.I)
 UNNAMED_SCHEME = re.compile(r"\b(this|that|the|my) (?:scheme|fund|one)\b|\b(?:its|it's)\b", re.I)
 
 # Order matters: the first match wins.
@@ -57,6 +59,7 @@ TOPICS = [
     ("lock_in", r"lock(?:ed|ing)?\b|lock-?\s?in"),
     ("base_expense", r"base expense|\bber\b"),
     ("expense_ratio", r"expense|\bter\b|\bannual (?:fee|charge)|\bfund (?:fee|charge)"),
+    ("min_redemption", r"^(?=.*\b(?:min|minimum|least|smallest|lowest)\b)(?=.*(?:redeem|redemption|withdraw))"),
     ("min_lumpsum", r"^(?=.*\b(?:min|minimum|least|smallest|lowest)\b)(?=.*(?:lump\s?sum|invest|purchase|amount|buy))(?!.*\bsips?\b)"),
     ("sip", r"\bsips?\b|systematic investment"),
     ("riskometer", r"risk[\s-]*o?[\s-]*meter|risk levels?"),

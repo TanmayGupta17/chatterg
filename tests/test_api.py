@@ -1,13 +1,11 @@
 import json
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 import app as web
 from chatterg.answer import AnswerEngine
 from chatterg.db import SeedData, build_db, load_seed
-from chatterg.llm import LLMWriter
 from chatterg.search import PassageSearch, build_index
 from chatterg.store import LocalStore, check
 
@@ -80,25 +78,3 @@ def test_old_link_keeps_its_date_after_a_source_update(client, tmp_path, monkeyp
     assert client.get(f"/api/questions/{old['id']}").json() == old
     assert old["source"]["lastUpdatedOn"] == "2026-09-17"
     assert client.post("/api/questions", json=question).json()["source"]["lastUpdatedOn"] == "2027-01-15"
-
-
-PASSAGE = "The minimum monthly SIP is ₹1,000."
-
-
-@pytest.mark.parametrize("reply,accepted", [
-    ("You need at least ₹1,000 a month.", True),
-    ("You need at least ₹500 a month.", False),  # number not in the source
-    ("One. Two. Three. It is ₹1,000.", False),  # too long
-    ("₹1,000 a month. You should invest now.", False),  # advice
-    ("NONE", False),
-])
-def test_llm_reply_is_checked(reply, accepted):
-    transport = httpx.MockTransport(
-        lambda _: httpx.Response(200, json={"choices": [{"message": {"content": reply}}]}))
-    writer = LLMWriter("https://llm.test/v1", "test", "m", httpx.Client(transport=transport))
-    assert writer.rewrite("q", PASSAGE) == (reply if accepted else None)
-
-
-def test_llm_failure_falls_back_to_the_source_text():
-    transport = httpx.MockTransport(lambda _: httpx.Response(500))
-    assert LLMWriter("https://llm.test/v1", "t", "m", httpx.Client(transport=transport)).rewrite("q", PASSAGE) is None

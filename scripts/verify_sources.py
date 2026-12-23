@@ -2,41 +2,25 @@
 
 Run this before publishing new source data:  python scripts/verify_sources.py
 """
-import io
 import re
 import sys
-import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
-import requests
-from bs4 import BeautifulSoup
-from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from chatterg.db import latest_sources, load_seed  # noqa: E402
-
-UA = {"User-Agent": "Mozilla/5.0 (compatible; source-check)"}
+from documents import fetch, fix_glyphs, html_text, pdf_pages  # noqa: E402
 
 
 def normalise(text: str) -> str:
-    text = text.replace("/uni20B9.INDIAN_RUPEE_SIGN", "₹").replace("`", "₹")
-    text = unicodedata.normalize("NFKC", text).lower()
-    text = re.sub(r"[“”\"]", '"', text).replace("’", "'")
+    text = re.sub(r"[“”]", '"', fix_glyphs(text).lower()).replace("’", "'")
     return re.sub(r"\s+", "", text)  # PDFs break words and lines unpredictably
 
 
 def fetch_text(url: str) -> str:
-    response = requests.get(url, headers=UA, timeout=60)
-    response.raise_for_status()
-    if response.content[:5] == b"%PDF-":
-        reader = PdfReader(io.BytesIO(response.content))
-        return "\n".join(page.extract_text() or "" for page in reader.pages)
-    soup = BeautifulSoup(response.content, "html.parser", from_encoding="utf-8")
-    for tag in soup(["script", "style"]):
-        tag.decompose()
-    return soup.get_text(" ")
+    content, is_pdf = fetch(url)
+    return "\n".join(pdf_pages(content)) if is_pdf else html_text(content)
 
 
 def check(source: dict) -> list[str]:

@@ -6,11 +6,14 @@ const EXAMPLES = [
 ];
 const SUGGESTED = ["What is an exit load?", "What is a riskometer?"];
 const PRIVACY_NOTE = "Please don't enter PAN, Aadhaar, account numbers, OTPs, email or phone numbers.";
+const AI = document.body.dataset.ai;
+const AI_NOTE = AI ? ` Questions are sent to ${AI} to write the answer, and may be reviewed by people there.` : "";
 const DECLINE = "I can't recommend funds, but I can explain the facts that help you compare them.";
 const ERRORS = {
   personal_data: "Your question looks like it contains personal details. It wasn't saved. Please remove them and try again.",
   too_many: "That's a lot of questions at once. Please wait a minute and try again.",
   missing: "This link doesn't match a saved answer. You can ask the question again here.",
+  busy: "The answer service is busy or has reached its free limit. Nothing was saved. Please try again later.",
   other: "Something went wrong and no answer was saved. Please try again.",
 };
 const ICONS = {
@@ -94,7 +97,7 @@ function home(text = "", error = "") {
     el("label", { className: "sr-only", htmlFor: "question" }, "Ask about a term or a scheme"),
     input,
     el("div", { className: "stack", role: "group", ariaLabel: "Example questions" }, ...EXAMPLES.map(chip)),
-    el("p", { id: "privacy", className: "small" }, PRIVACY_NOTE),
+    el("p", { id: "privacy", className: "small" }, PRIVACY_NOTE + AI_NOTE),
     el("div", { className: "actions" }, submit));
   show("ChatterG", "home",
     el("section", {},

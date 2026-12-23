@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "chatterg.db"
 SEED_PATH = ROOT / "data" / "sources.json"
+CHUNKS_PATH = ROOT / "data" / "chunks.json"
 NAMESPACE = uuid.UUID("6f1e0c1a-52a4-4c0e-9a51-0d8f3d8f7a10")
 
 SCHEMA = """
@@ -39,6 +40,15 @@ def load_seed(path: Path = SEED_PATH) -> dict:
     return json.loads(path.read_text(encoding="utf8"))
 
 
+def load_chunks(path: Path = CHUNKS_PATH) -> list[dict]:
+    """Chunks of the full documents, one entry per source version (see scripts/chunk_sources.py)."""
+    return json.loads(path.read_text(encoding="utf8")) if path.exists() else []
+
+
+def chunk_id(source: dict, chunk: dict) -> str:
+    return make_id("chunk", source_id(source), chunk["text"])
+
+
 def latest_sources(sources: list[dict]) -> list[dict]:
     """Only the newest version of each source (matched by title) is searchable."""
     newest: dict[str, dict] = {}
@@ -49,7 +59,7 @@ def latest_sources(sources: list[dict]) -> list[dict]:
     return list(newest.values())
 
 
-def build_db(seed: dict, path: Path) -> None:
+def build_db(seed: dict, path: Path, chunked: list[dict] = ()) -> None:
     path.unlink(missing_ok=True)
     db = sqlite3.connect(path)
     db.execute("PRAGMA foreign_keys = ON")
@@ -68,6 +78,12 @@ def build_db(seed: dict, path: Path) -> None:
             db.execute(
                 "INSERT INTO SourcePassage VALUES (?, ?, ?)",
                 (passage_id(source, passage), sid, passage["text"]),
+            )
+    for source in chunked:
+        for chunk in source["chunks"]:
+            db.execute(
+                "INSERT INTO SourcePassage VALUES (?, ?, ?)",
+                (chunk_id(source, chunk), source_id(source), chunk["text"]),
             )
     db.commit()
     db.close()
