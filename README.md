@@ -1,8 +1,8 @@
 # ChatterG
 
-A facts-only mutual fund FAQ. Ask about a term or a scheme and get a short answer with one official source and the date
 **Live:** https://chatterg.vercel.app
 
+A facts-only mutual fund FAQ. Ask about a term or a scheme and get a short answer with one official source and the date
 that source was last updated. It gives no advice, rankings or return figures.
 
 **Coverage:** general mutual fund terms, plus four PPFAS schemes: Parag Parikh Flexi Cap, ELSS Tax Saver, Conservative
