@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatterG</title>
+  <meta name="description" content="Plain-language answers about mutual funds, each with an official source.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <header><a class="brand" href="/" data-home>ChatterG</a></header>
+    <main id="screen" tabindex="-1"></main>
+    <footer>Facts-only. No investment advice.</footer>
+  </div>
+
+  <dialog id="share" aria-labelledby="share-title">
+    <div class="row">
+      <h2 id="share-title">Save or share</h2>
+      <button class="icon-button" id="share-close" type="button" aria-label="Close save or share"></button>
+    </div>
+    <div class="preview">
+      <p class="preview-question" id="preview-question"></p>
+      <p class="preview-answer" id="preview-answer"></p>
+      <p class="small" id="preview-source"></p>
+      <p class="small">ChatterG · Facts-only. No investment advice.</p>
+    </div>
+    <div class="stack">
+      <button class="primary wide" id="download" type="button">Download answer</button>
+      <button class="outline wide" id="share-button" type="button">Share</button>
+      <button class="text-button wide" id="copy" type="button">Copy link</button>
+    </div>
+  </dialog>
+  <noscript>ChatterG needs JavaScript to answer questions.</noscript>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

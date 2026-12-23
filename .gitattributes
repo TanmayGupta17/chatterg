@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.onnx binary
+*.db binary
+*.sqlite3 binary
+*.bin binary

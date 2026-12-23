@@ -1,0 +1,900 @@
+{
+  "schemes": [
+    {
+      "name": "Parag Parikh Flexi Cap Fund",
+      "aliases": [
+        "flexi cap",
+        "flexicap",
+        "ppfcf"
+      ]
+    },
+    {
+      "name": "Parag Parikh ELSS Tax Saver Fund",
+      "aliases": [
+        "elss tax saver",
+        "tax saver",
+        "pptsf",
+        "parag parikh elss",
+        "ppfas elss"
+      ]
+    },
+    {
+      "name": "Parag Parikh Conservative Hybrid Fund",
+      "aliases": [
+        "conservative hybrid",
+        "ppchf"
+      ]
+    },
+    {
+      "name": "Parag Parikh Liquid Fund",
+      "aliases": [
+        "liquid fund",
+        "parag parikh liquid",
+        "pplf"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMFI investor booklet",
+      "url": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf",
+      "lastUpdatedOn": "2026-09-17",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "exit-load",
+          "topic": "exit_load",
+          "text": "Exit load is a fee charged when you redeem mutual fund units and is deducted from the NAV at the time of redemption. For instance, if the NAV is ₹100 and the exit load is 1%, the redemption price would be ₹99 per unit.",
+          "evidence": [
+            "Exit load is a fee charged when you redeem mutual fund units and is deducted from the NAV at the time of redemption. For instance, if the NAV is ₹100 and the exit load is 1%, the redemption price would be ₹99 per unit."
+          ],
+          "searchHints": "What is an exit load? exit fee, charge for withdrawing"
+        },
+        {
+          "key": "nav",
+          "topic": "nav",
+          "text": "NAV (Net Asset Value) is the price of one unit of a mutual fund. It is calculated at the end of each trading day after market closes by subtracting total liabilities from total assets and dividing by outstanding units.",
+          "evidence": [
+            "NAV (Net Asset Value) is the price of one unit of a mutual fund.",
+            "It is calculated at the end of each trading day after market closes by subtracting total liabilities from total assets and dividing by outstanding units"
+          ],
+          "searchHints": "What is NAV? net asset value, unit price"
+        },
+        {
+          "key": "ber",
+          "topic": "base_expense",
+          "text": "Base Expense Ratio (BER) refers to the core recurring expenses associated with managing and operating a mutual fund scheme.",
+          "evidence": [
+            "Base Expense Ratio (BER) refers to the core recurring expenses associated with managing and operating a mutual fund scheme."
+          ],
+          "searchHints": "What is base expense ratio? BER"
+        },
+        {
+          "key": "ter",
+          "topic": "expense_ratio",
+          "text": "Total Expense Ratio (TER) represents the complete cost of investing, which adds external costs like brokerage, transaction fees, and statutory levies to the base fee.",
+          "evidence": [
+            "Total Expense Ratio (TER) represents the complete cost of investing, which adds external costs like brokerage, transaction fees, and statutory levies to the base fee."
+          ],
+          "searchHints": "What is an expense ratio? TER, total expense ratio, fund charges, annual cost"
+        },
+        {
+          "key": "sip",
+          "topic": "sip",
+          "text": "Systematic Investment Plan (SIP) is an investment option offered by mutual funds where you invest a fixed amount in a mutual fund scheme at regular intervals — for example, daily, weekly, monthly, etc. The SIP instalment amount can be as low as ₹250-₹500 per month.",
+          "evidence": [
+            "Systematic Investment Plan (SIP) is an investment option offered by mutual funds where you invest a fixed amount in a mutual fund scheme at regular intervals — for example, daily, weekly, monthly, etc. The SIP instalment amount can be as low as ₹250-₹500 per month."
+          ],
+          "searchHints": "What is a SIP? systematic investment plan, monthly investing, minimum SIP in general"
+        },
+        {
+          "key": "mutual-fund",
+          "topic": "mutual_fund",
+          "text": "A mutual fund is a collective investment option where money from multiple investors like you is pooled together and invested across equity, money market instruments and other liquid instruments, gold and silver instruments and in invITs. This pooled money is managed by professional fund managers, who invest it according to the scheme’s investment objective, and you must make sure it aligns with your own investment goals as well.",
+          "evidence": [
+            "A mutual fund is a collective investment option where money from multiple investors like you is pooled together and invested across equity, money market instruments and other liquid instruments, gold and silver instruments and in invITs. This pooled money is managed by professional fund managers, who invest it according to the scheme’s investment objective, and you must make sure it aligns with your own investment goals as well."
+          ],
+          "searchHints": "What is a mutual fund? how do mutual funds work"
+        },
+        {
+          "key": "plans",
+          "topic": "plans",
+          "text": "Regular Plans involve distribution expenses/commission reflected in the applicable expense structure, while Direct Plans do not involve distributor commission and generally have a lower expense ratio.",
+          "evidence": [
+            "Regular Plans involve distribution expenses/commission reflected in the applicable expense structure, while Direct Plans do not involve distributor commission and generally have a lower expense ratio."
+          ],
+          "searchHints": "What is the difference between regular and direct plan? direct vs regular"
+        },
+        {
+          "key": "elss",
+          "topic": "elss",
+          "text": "ELSS: At least 80% investment in equity and equity related instruments with attributes in accordance with the Equity Linked Saving Scheme, 2005, notified by the Ministry of Finance, has a lock-in period of 3 years and is currently eligible for deduction under Section 80C of the Income Tax Act up to ₹1,50,000 under the old tax regime.",
+          "evidence": [
+            "ELSS: At least 80% investment in equity and equity related instruments with attributes in accordance with the Equity Linked Saving Scheme, 2005, notified by the Ministry of Finance, has a lock-in period of 3 years and is currently eligible for deduction under Section 80C of the Income Tax Act up to ₹1,50,000 under the old tax regime."
+          ],
+          "searchHints": "What is ELSS? tax saving fund, 80C deduction, tax benefit"
+        },
+        {
+          "key": "redemption",
+          "topic": "redemption",
+          "text": "Redemption means withdrawing or selling your mutual fund units. When you redeem, your units are sold at the applicable NAV, and the proceeds are credited to your bank account.",
+          "evidence": [
+            "Redemption means withdrawing or selling your mutual fund units. When you redeem, your units are sold at the applicable NAV, and the proceeds are credited to your bank account."
+          ],
+          "searchHints": "What is redemption? how do I withdraw or sell my units"
+        },
+        {
+          "key": "swp",
+          "topic": "swp",
+          "text": "A Systematic Withdrawal Plan (SWP) allows you to withdraw a fixed amount at regular intervals, such as monthly or quarterly from your mutual fund investment.",
+          "evidence": [
+            "A Systematic Withdrawal Plan (SWP) allows you to withdraw a fixed amount at regular intervals, such as monthly or quarterly from your mutual fund investment."
+          ],
+          "searchHints": "What is an SWP? systematic withdrawal plan"
+        },
+        {
+          "key": "stp",
+          "topic": "stp",
+          "text": "Systematic Transfer Plan (STP) is an option that allows you to systematically transfer a fixed amount from one mutual fund scheme to another, usually from a debt fund to an equity fund, at regular intervals.",
+          "evidence": [
+            "Systematic Transfer Plan (STP) is an option that allows you to systematically transfer a fixed amount from one mutual fund scheme to another, usually from a debt fund to an equity fund, at regular intervals."
+          ],
+          "searchHints": "What is an STP? systematic transfer plan"
+        },
+        {
+          "key": "index-fund",
+          "topic": "index_fund",
+          "text": "Index Fund: Investment in securities of a market index in the same weights as the index, with passive management and minor periodic adjustments.",
+          "evidence": [
+            "Index Fund: Investment in securities of a market index in the same weights as the index, with passive management and minor periodic adjustments."
+          ],
+          "searchHints": "What is an index fund? passive fund"
+        },
+        {
+          "key": "complaint",
+          "topic": "complaint",
+          "text": "You should first raise your grievance with the concerned entity, through its designated officials who handle compliance and investor grievance matters. If the issue remains unresolved, you can use the SCORES web portal (scores.sebi.gov.in) or the mobile app to lodge your complaint and monitor its status online.",
+          "evidence": [
+            "You should first raise your grievance with the concerned entity, through its designated officials who handle compliance and investor grievance matters. If the issue remains unresolved, you can use the SCORES web portal (scores.sebi.gov.in) or the mobile app to lodge your complaint and monitor its status online."
+          ],
+          "searchHints": "How do I file a complaint? grievance, SCORES"
+        }
+      ]
+    },
+    {
+      "title": "SEBI FAQs for mutual fund investors",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+      "lastUpdatedOn": "2024-08-31",
+      "dateBasis": "stated in the source",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "risk-levels",
+          "topic": "riskometer",
+          "text": "Risk-o-meter shall have following six levels of risk for mutual fund schemes: Low Risk, Low to Moderate Risk, Moderate Risk, Moderately High Risk, High Risk and Very High Risk.",
+          "evidence": [
+            "Risk-o-meter shall have following six levels of risk for mutual fund schemes:",
+            "Low to Moderate Risk",
+            "Moderately High Risk",
+            "High Risk and",
+            "Very High Risk"
+          ],
+          "searchHints": "What are the risk levels on a riskometer? how many levels"
+        },
+        {
+          "key": "cas-timing",
+          "topic": "cas",
+          "text": "Mutual funds are required to issue consolidated account statement (CAS) for each calendar month, on or before fifteenth day of the succeeding month, to the investors in whose folios transaction(s) has/have taken place during that month.",
+          "evidence": [
+            "Mutual funds are required to issue consolidated account statement (CAS) for each calendar month, on or before fifteenth day of the succeeding month, to the investors in whose folios transaction(s) has/have taken place during that month."
+          ],
+          "searchHints": "When will I receive my consolidated account statement? CAS timing"
+        },
+        {
+          "key": "invest-direct",
+          "topic": "invest_direct",
+          "text": "Investors also have the option to invest directly with the mutual fund either by visiting the mutual fund branch or online through mutual fund website.",
+          "evidence": [
+            "Investors also have the option to invest directly with the mutual fund either by visiting the mutual fund branch or online through mutual fund website."
+          ],
+          "searchHints": "How can I invest directly in a mutual fund?"
+        },
+        {
+          "key": "setup",
+          "topic": "amc",
+          "text": "A mutual fund is set up in the form of a trust, which has sponsor, trustees, Asset Management Company (AMC) and custodian. AMC approved by SEBI manages the funds by making investments in various types of securities.",
+          "evidence": [
+            "A mutual fund is set up in the form of a trust, which has sponsor, trustees, Asset Management Company (AMC) and custodian.",
+            "AMC approved by SEBI manages the funds by making investments in various types of securities."
+          ],
+          "searchHints": "What is an AMC? asset management company, how is a mutual fund set up"
+        },
+        {
+          "key": "entry-load",
+          "topic": "entry_load",
+          "text": "No entry load can be charged for any mutual fund scheme.",
+          "evidence": [
+            "no entry load can be charged for any mutual fund scheme."
+          ],
+          "searchHints": "What is an entry load? is there a fee to buy"
+        },
+        {
+          "key": "benchmark",
+          "topic": "benchmark",
+          "text": "Investors can compare the performance of their schemes with those of other mutual funds under the same category. They can also compare the performance of equity oriented schemes with the benchmarks like BSE Sensitive Index, Nifty, etc.",
+          "evidence": [
+            "Investors can compare the performance of their schemes with those of other mutual funds under the same category. They can also compare the performance of equity oriented schemes with the benchmarks like BSE Sensitive Index, Nifty, etc."
+          ],
+          "searchHints": "What is a benchmark? benchmark index"
+        }
+      ]
+    },
+    {
+      "title": "SEBI Investor: Exit Load",
+      "url": "https://investor.sebi.gov.in/exit_load.html",
+      "lastUpdatedOn": "2026-02-19",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "why",
+          "topic": "exit_load_why",
+          "text": "Exit load is expressed as a percentage of the redemption value and is designed to discourage short-term trading in mutual funds.",
+          "evidence": [
+            "It is expressed as a percentage of the redemption value and is designed to discourage short-term trading in mutual funds."
+          ],
+          "searchHints": "Why do funds charge an exit load? purpose of exit load"
+        }
+      ]
+    },
+    {
+      "title": "SEBI Investor: A Guide to ELSS",
+      "url": "https://investor.sebi.gov.in/elss.html",
+      "lastUpdatedOn": "2026-02-19",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "lock-in",
+          "topic": "lock_in",
+          "text": "In an ELSS fund, once invested, the amount is locked in for three years. During this period, you cannot withdraw the funds.",
+          "evidence": [
+            "A Guide to ELSS",
+            "Once invested, the amount is locked in for three years. During this period, you cannot withdraw the funds."
+          ],
+          "searchHints": "How long is my money locked in an ELSS fund? ELSS lock-in period"
+        }
+      ]
+    },
+    {
+      "title": "SEBI Investor: Understanding the Riskometer",
+      "url": "https://investor.sebi.gov.in/riskometer.html",
+      "lastUpdatedOn": "2026-02-19",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "definition",
+          "topic": "riskometer",
+          "text": "The Riskometer is a risk-measuring tool used in the mutual fund industry to depict the risk level of a mutual fund scheme. It is mandatory for asset management companies to display the Riskometer on their schemes as per guidelines by SEBI.",
+          "evidence": [
+            "The Riskometer is a risk-measuring tool used in the mutual fund industry to depict the risk level of a mutual fund scheme. It is mandatory for asset management companies to display the Riskometer on their schemes as per guidelines by SEBI."
+          ],
+          "searchHints": "What is a riskometer? risk-o-meter meaning"
+        }
+      ]
+    },
+    {
+      "title": "SEBI Investor: Consolidated Account Statement",
+      "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+      "lastUpdatedOn": "2026-02-19",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "cas",
+          "topic": "cas",
+          "text": "Consolidated Account Statement (CAS) is a single/ combined account statement which shows the details of transactions made by an investor during a month across all Mutual Funds and also other securities held in their demat account(s).",
+          "evidence": [
+            "Consolidated Account Statement (CAS) is a single/ combined account statement which shows the details of transactions made by an investor during a month across all Mutual Funds and also other securities held in their demat account(s)."
+          ],
+          "searchHints": "What is a consolidated account statement? CAS meaning"
+        }
+      ]
+    },
+    {
+      "title": "SEBI Investor: Understanding Mutual Funds",
+      "url": "https://investor.sebi.gov.in/understanding_mf.html",
+      "lastUpdatedOn": "2026-02-19",
+      "dateBasis": "Last-Modified header",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "diversified",
+          "topic": "diversification",
+          "text": "The schemes must hold a diversified portfolio as mandated through SEBI regulations, except in certain cases.",
+          "evidence": [
+            "The schemes must hold a diversified portfolio as mandated through SEBI regulations, except in certain cases."
+          ],
+          "searchHints": "Are mutual funds diversified? diversification"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS investor desk",
+      "url": "https://amc.ppfas.com/investor-desk/",
+      "lastUpdatedOn": "2026-12-24",
+      "dateBasis": "date fetched (page states no date)",
+      "schemes": [],
+      "passages": [
+        {
+          "key": "statements",
+          "topic": "statement",
+          "text": "On the PPFAS investor desk, use \"Request Statements\", powered by CAMS, for instant access to your mutual fund account and tax statements. The options are Account Statement, Capital Gain/Loss Statement and Exit Load Statement.",
+          "evidence": [
+            "Request Statements",
+            "Powered by CAMS",
+            "Instant access to your mutual fund account and tax statements.",
+            "Account Statement",
+            "Capital Gain/Loss Statement",
+            "Exit Load Statement"
+          ],
+          "searchHints": "How do I download my account statement? capital gains statement, tax statement, get statements"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS: Parag Parikh Flexi Cap Fund page",
+      "url": "https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/",
+      "lastUpdatedOn": "2026-12-24",
+      "dateBasis": "date fetched (page states no date)",
+      "schemes": [
+        "Parag Parikh Flexi Cap Fund"
+      ],
+      "passages": [
+        {
+          "key": "min-sip",
+          "topic": "min_sip",
+          "text": "Parag Parikh Flexi Cap Fund: the minimum monthly SIP is ₹1,000 and the minimum quarterly SIP is ₹3,000.",
+          "evidence": [
+            "Monthly SIP: ₹ 1,000;",
+            "Quarterly SIP: ₹ 3,000;"
+          ],
+          "searchHints": "What is the minimum SIP?"
+        },
+        {
+          "key": "min-lumpsum",
+          "topic": "min_lumpsum",
+          "text": "Parag Parikh Flexi Cap Fund: the minimum new purchase is ₹1,000 and the minimum additional purchase is ₹1,000.",
+          "evidence": [
+            "New Purchase: ₹ 1,000;",
+            "Additional Purchase: ₹ 1,000;"
+          ],
+          "searchHints": "What is the minimum investment? lump sum"
+        },
+        {
+          "key": "exit-load",
+          "topic": "exit_load",
+          "text": "Parag Parikh Flexi Cap Fund: 10% of the units may be redeemed without any exit load from the date of allotment. Above that limit, the exit load is 2.00% if redeemed on or before 365 days and 1.00% if redeemed after 365 days but on or before 730 days. No exit load is charged after 730 days.",
+          "evidence": [
+            "10% of the units (“the limit”) may be redeemed without any exit load from the date of allotment.",
+            "2.00 % if the investment is redeemed on or before 365 days from the date of allotment of units.",
+            "1.00 % if the investment is redeemed after 365 days but on or before 730 days from the date of allotment of units.",
+            "No Exit Load will be charged if investment is redeemed after 730 days"
+          ],
+          "searchHints": "What is the exit load?"
+        },
+        {
+          "key": "type",
+          "topic": "scheme_type",
+          "text": "Parag Parikh Flexi Cap Fund: an open-ended dynamic equity scheme investing across large cap, mid cap, small cap stocks.",
+          "evidence": [
+            "An open-ended dynamic equity scheme investing across large cap, mid cap, small cap stocks."
+          ],
+          "searchHints": "What type of scheme is it? what does it invest in"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS: Parag Parikh ELSS Tax Saver Fund page",
+      "url": "https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/",
+      "lastUpdatedOn": "2026-12-24",
+      "dateBasis": "date fetched (page states no date)",
+      "schemes": [
+        "Parag Parikh ELSS Tax Saver Fund"
+      ],
+      "passages": [
+        {
+          "key": "tax",
+          "topic": "elss",
+          "text": "Parag Parikh ELSS Tax Saver Fund: Indian investors who opt for old regime of income tax and invest in this Scheme are eligible for Income Tax deduction u/s 80C upto a sum of Rs. 1.50 lakhs.",
+          "evidence": [
+            "Indian investors who opt for old regime of income tax and invest in this Scheme are eligible for Income Tax deduction u/s 80C upto a sum of Rs. 1.50 lakhs."
+          ],
+          "searchHints": "What tax benefit does it give? 80C"
+        },
+        {
+          "key": "type",
+          "topic": "scheme_type",
+          "text": "Parag Parikh ELSS Tax Saver Fund: at least 80% of the corpus will be invested in Indian equities.",
+          "evidence": [
+            "At least 80% of the Parag Parikh ELSS Tax Saver Fund's corpus will be invested in Indian equities."
+          ],
+          "searchHints": "What does it invest in? type of scheme"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS: Parag Parikh Conservative Hybrid Fund page",
+      "url": "https://amc.ppfas.com/schemes/parag-parikh-conservative-hybrid-fund/",
+      "lastUpdatedOn": "2026-12-24",
+      "dateBasis": "date fetched (page states no date)",
+      "schemes": [
+        "Parag Parikh Conservative Hybrid Fund"
+      ],
+      "passages": [
+        {
+          "key": "type",
+          "topic": "scheme_type",
+          "text": "Parag Parikh Conservative Hybrid Fund is an open-ended hybrid scheme investing predominantly in debt instruments.",
+          "evidence": [
+            "Parag Parikh Conservative Hybrid Fund is an open-ended hybrid scheme investing predominantly in debt instruments."
+          ],
+          "searchHints": "What type of scheme is it? what does it invest in"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS: Parag Parikh Liquid Fund page",
+      "url": "https://amc.ppfas.com/schemes/parag-parikh-liquid-fund/",
+      "lastUpdatedOn": "2026-12-24",
+      "dateBasis": "date fetched (page states no date)",
+      "schemes": [
+        "Parag Parikh Liquid Fund"
+      ],
+      "passages": [
+        {
+          "key": "type",
+          "topic": "scheme_type",
+          "text": "Parag Parikh Liquid Fund: the Scheme shall make investment in/ purchase debt and money market securities with maturity of up to 91 days only.",
+          "evidence": [
+            "The Scheme shall make investment in/ purchase debt and money market securities with maturity of up to 91 days only."
+          ],
+          "searchHints": "What type of scheme is it? what does it invest in"
+        },
+        {
+          "key": "min-sip",
+          "topic": "min_sip",
+          "text": "Parag Parikh Liquid Fund: the minimum monthly SIP is ₹1,000 and the minimum quarterly SIP is ₹3,000.",
+          "evidence": [
+            "Minimum amount for monthly SIP, Rs. 1,000",
+            "for Quarterly SIP, Rs. 3,000"
+          ],
+          "searchHints": "What is the minimum SIP?"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS KIM: Parag Parikh Flexi Cap Fund",
+      "url": "https://amc.ppfas.com/downloads/parag-parikh-flexi-cap-fund/KIM_PPFCF.pdf?30112026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Flexi Cap Fund"
+      ],
+      "passages": [
+        {
+          "key": "redemption",
+          "topic": "redemption",
+          "text": "Parag Parikh Flexi Cap Fund: under normal circumstances, the redemption or repurchase proceeds shall be released to the unitholders within 3 working days from the date of redemption or repurchase.",
+          "evidence": [
+            "Under normal circumstances, the redemption or repurchase proceeds shall be released to the unitholders within 3 working days from the date of redemption or repurchase"
+          ],
+          "searchHints": "When will I get my money after redemption? withdrawal time"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS KIM: Parag Parikh ELSS Tax Saver Fund",
+      "url": "https://amc.ppfas.com/downloads/parag-parikh-tax-saver-fund/kim-parag-parikh-tax-saver-fund.pdf?30112026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh ELSS Tax Saver Fund"
+      ],
+      "passages": [
+        {
+          "key": "lock-in",
+          "topic": "lock_in",
+          "text": "Parag Parikh ELSS Tax Saver Fund: units purchased cannot be assigned / transferred / pledged / redeemed / switched out until completion of 3 years from the date of allotment of the respective Units.",
+          "evidence": [
+            "Units purchased cannot be assigned / transferred / pledged / redeemed / switched out until completion of 3 years from the date of allotment of the respective Units."
+          ],
+          "searchHints": "What is the lock-in period? how long is money locked"
+        },
+        {
+          "key": "exit-load",
+          "topic": "exit_load",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the exit load is nil.",
+          "evidence": [
+            "(b) Exit Load: Nil"
+          ],
+          "searchHints": "What is the exit load?"
+        },
+        {
+          "key": "min-sip",
+          "topic": "min_sip",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the minimum monthly SIP is Rs. 1,000 and the minimum quarterly SIP is Rs. 3,000, each in multiples of Rs. 500 thereafter.",
+          "evidence": [
+            "Minimum amount for monthly SIP, Rs. 1,000/- and in multiple of Rs.500/- thereafter and quarterly SIP, Rs. 3,000/- and in multiple of Rs.500/- thereafter."
+          ],
+          "searchHints": "What is the minimum SIP?"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS KIM: Parag Parikh Conservative Hybrid Fund",
+      "url": "https://amc.ppfas.com/downloads/parag-parikh-conservative-hybrid-fund/kim-parag-parikh-conservative-hybrid-fund.pdf?30112026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Conservative Hybrid Fund"
+      ],
+      "passages": [
+        {
+          "key": "exit-load",
+          "topic": "exit_load",
+          "text": "Parag Parikh Conservative Hybrid Fund: 10% of the units may be redeemed without any exit load from the date of allotment. Above that limit, an exit load of 1.00% is payable if units are redeemed or switched out within 1 year. No exit load is payable after 1 year.",
+          "evidence": [
+            "10% of the units (“the limit”) may be redeemed without any exit load from the date of allotment.",
+            "Exit load of 1.00% is payable if Units are redeemed / switched-out within 1 year from the date of allotment of units.",
+            "No Exit Load is payable if Units are redeemed / switched-out after 1 year"
+          ],
+          "searchHints": "What is the exit load?"
+        },
+        {
+          "key": "min-sip",
+          "topic": "min_sip",
+          "text": "Parag Parikh Conservative Hybrid Fund: the minimum monthly SIP is Rs. 1,000 and the minimum quarterly SIP is Rs. 3,000.",
+          "evidence": [
+            "Minimum amount for monthly SIP Rs. 1,000/- and in multiples of Re. 1/- thereafter and quarterly SIP Rs. 3,000/-"
+          ],
+          "searchHints": "What is the minimum SIP?"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS KIM: Parag Parikh Liquid Fund",
+      "url": "https://amc.ppfas.com/downloads/parag-parikh-liquid-fund/kim-parag-parikh-liquid-fund.pdf?30112026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Liquid Fund"
+      ],
+      "passages": [
+        {
+          "key": "exit-load",
+          "topic": "exit_load",
+          "text": "Parag Parikh Liquid Fund: the exit load as a percentage of redemption proceeds is 0.0070% on day 1, 0.0065% on day 2, 0.0060% on day 3, 0.0055% on day 4, 0.0050% on day 5 and 0.0045% on day 6. It is 0.0000% from day 7 onwards.",
+          "evidence": [
+            "Day 1 0.0070%",
+            "Day 2 0.0065%",
+            "Day 3 0.0060%",
+            "Day 4 0.0055%",
+            "Day 5 0.0050%",
+            "Day 6 0.0045%",
+            "Day 7 onwards 0.0000%"
+          ],
+          "searchHints": "What is the exit load?"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS monthly factsheet",
+      "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf?09122026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Flexi Cap Fund",
+        "Parag Parikh ELSS Tax Saver Fund",
+        "Parag Parikh Conservative Hybrid Fund",
+        "Parag Parikh Liquid Fund"
+      ],
+      "passages": [
+        {
+          "key": "expense-fc",
+          "topic": "expense_ratio",
+          "text": "Parag Parikh Flexi Cap Fund: the base expense ratio is 1.04% for the Regular Plan and 0.52% for the Direct Plan, as on the last business day of November 2026. For the total expense ratio (TER), investors may refer to the PPFAS website.",
+          "evidence": [
+            "Parag Parikh Flexi Cap Fund",
+            "1.04%*",
+            "0.52%*",
+            "Base Expense Ratio (As on last business day of the month)",
+            "For TER, Investors may refer to our website"
+          ],
+          "searchHints": "What is the expense ratio? TER, charges, fees"
+        },
+        {
+          "key": "expense-ts",
+          "topic": "expense_ratio",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the base expense ratio is 1.54% for the Regular Plan and 0.54% for the Direct Plan, as on the last business day of November 2026. For the total expense ratio (TER), investors may refer to the PPFAS website.",
+          "evidence": [
+            "Parag Parikh ELSS Tax Saver Fund",
+            "1.54%*",
+            "0.54%*",
+            "Base Expense Ratio (As on last business day of the month)",
+            "For TER, Investors may refer to our website"
+          ],
+          "searchHints": "What is the expense ratio? TER, charges, fees"
+        },
+        {
+          "key": "expense-ch",
+          "topic": "expense_ratio",
+          "text": "Parag Parikh Conservative Hybrid Fund: the base expense ratio is 0.54% for the Regular Plan and 0.24% for the Direct Plan, as on the last business day of November 2026. For the total expense ratio (TER), investors may refer to the PPFAS website.",
+          "evidence": [
+            "Parag Parikh Conservative Hybrid Fund",
+            "0.54%*",
+            "0.24%*",
+            "Base Expense Ratio (As on last business day of the month)",
+            "For TER, Investors may refer to our website"
+          ],
+          "searchHints": "What is the expense ratio? TER, charges, fees"
+        },
+        {
+          "key": "expense-lf",
+          "topic": "expense_ratio",
+          "text": "Parag Parikh Liquid Fund: the base expense ratio is 0.17% for the Regular Plan and 0.09% for the Direct Plan, as on the last business day of November 2026. For the total expense ratio (TER), investors may refer to the PPFAS website.",
+          "evidence": [
+            "Parag Parikh Liquid Fund",
+            "0.17%*",
+            "0.09%*",
+            "Base Expense Ratio (As on last business day of the month)",
+            "For TER, Investors may refer to our website"
+          ],
+          "searchHints": "What is the expense ratio? TER, charges, fees"
+        },
+        {
+          "key": "risk-fc",
+          "topic": "riskometer",
+          "text": "Parag Parikh Flexi Cap Fund: the risk of the scheme is very high risk, as shown on its riskometer.",
+          "evidence": [
+            "Parag Parikh Flexi Cap Fund",
+            "The risk of the scheme is very high risk"
+          ],
+          "searchHints": "What is the riskometer level? how risky, risk level"
+        },
+        {
+          "key": "risk-ts",
+          "topic": "riskometer",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the risk of the scheme is very high risk, as shown on its riskometer.",
+          "evidence": [
+            "Parag Parikh ELSS Tax Saver Fund",
+            "The risk of the scheme is very high risk"
+          ],
+          "searchHints": "What is the riskometer level? how risky, risk level"
+        },
+        {
+          "key": "risk-ch",
+          "topic": "riskometer",
+          "text": "Parag Parikh Conservative Hybrid Fund: the risk of the scheme is moderately high risk, as shown on its riskometer.",
+          "evidence": [
+            "Parag Parikh Conservative Hybrid Fund",
+            "The risk of the scheme is moderately high risk"
+          ],
+          "searchHints": "What is the riskometer level? how risky, risk level"
+        },
+        {
+          "key": "risk-lf",
+          "topic": "riskometer",
+          "text": "Parag Parikh Liquid Fund: the risk of the scheme is low to moderate risk, as shown on its riskometer.",
+          "evidence": [
+            "Parag Parikh Liquid Fund",
+            "The risk of the scheme is low to moderate risk"
+          ],
+          "searchHints": "What is the riskometer level? how risky, risk level"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS one-pager: Parag Parikh Flexi Cap Fund",
+      "url": "https://amc.ppfas.media/documents/one-pager-ppfcf-09122026.pdf?09122026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Flexi Cap Fund"
+      ],
+      "passages": [
+        {
+          "key": "benchmark",
+          "topic": "benchmark",
+          "text": "Parag Parikh Flexi Cap Fund: the AMFI Tier I benchmark is NIFTY 500 (TRI).",
+          "evidence": [
+            "AMFI Tier I Benchmark - NIFTY 500 (TRI)"
+          ],
+          "searchHints": "What is the benchmark? benchmark index"
+        },
+        {
+          "key": "allotment",
+          "topic": "launch",
+          "text": "Parag Parikh Flexi Cap Fund: the allotment date was May 24, 2013.",
+          "evidence": [
+            "Allotment Date - May 24, 2013"
+          ],
+          "searchHints": "When was the fund launched? start date"
+        },
+        {
+          "key": "managers",
+          "topic": "fund_manager",
+          "text": "Parag Parikh Flexi Cap Fund: the fund managers are Rajeev Thakkar, Raunak Onkar, Raj Mehta, Rukun Tarachandani, Tejas Soman, Mansi Kariya and Aishwarya Dhar.",
+          "evidence": [
+            "Fund Manager - Mr. Rajeev Thakkar",
+            "Mr. Rajeev Thakkar",
+            "Mr. Raunak Onkar",
+            "Mr. Raj Mehta",
+            "Mr. Rukun Tarachandani",
+            "Mr. Tejas Soman",
+            "Ms. Mansi Kariya",
+            "Ms. Aishwarya Dhar"
+          ],
+          "searchHints": "Who is the fund manager? who manages the fund"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS one-pager: Parag Parikh ELSS Tax Saver Fund",
+      "url": "https://amc.ppfas.media/documents/one-pager-pptsf-09122026.pdf?09122026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh ELSS Tax Saver Fund"
+      ],
+      "passages": [
+        {
+          "key": "benchmark",
+          "topic": "benchmark",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the AMFI Tier I benchmark is NIFTY 500 (TRI).",
+          "evidence": [
+            "AMFI Tier I Benchmark - NIFTY 500 (TRI)"
+          ],
+          "searchHints": "What is the benchmark? benchmark index"
+        },
+        {
+          "key": "min-lumpsum",
+          "topic": "min_lumpsum",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the minimum new purchase is ₹500 and the minimum additional purchase is ₹500, both in multiples of ₹500.",
+          "evidence": [
+            "New Purchase: ₹ 500 and in multiples of ₹ 500",
+            "Additional Purchase: ₹ 500 and in multiples of ₹ 500"
+          ],
+          "searchHints": "What is the minimum investment? lump sum"
+        },
+        {
+          "key": "allotment",
+          "topic": "launch",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the allotment date was July 24, 2019.",
+          "evidence": [
+            "Allotment Date - July 24, 2019"
+          ],
+          "searchHints": "When was the fund launched? start date"
+        },
+        {
+          "key": "managers",
+          "topic": "fund_manager",
+          "text": "Parag Parikh ELSS Tax Saver Fund: the fund managers are Rajeev Thakkar, Raunak Onkar, Raj Mehta, Rukun Tarachandani, Tejas Soman and Aishwarya Dhar.",
+          "evidence": [
+            "Fund Manager - Mr. Rajeev Thakkar",
+            "Mr. Rajeev Thakkar",
+            "Mr. Raunak Onkar",
+            "Mr. Raj Mehta",
+            "Mr. Rukun Tarachandani",
+            "Mr. Tejas Soman",
+            "Ms. Aishwarya Dhar"
+          ],
+          "searchHints": "Who is the fund manager? who manages the fund"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS one-pager: Parag Parikh Conservative Hybrid Fund",
+      "url": "https://amc.ppfas.media/documents/one-pager-ppchf-09122026.pdf?09122026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Conservative Hybrid Fund"
+      ],
+      "passages": [
+        {
+          "key": "benchmark",
+          "topic": "benchmark",
+          "text": "Parag Parikh Conservative Hybrid Fund: the AMFI Tier I benchmark is CRISIL Hybrid 85+15 Conservative Index TRI.",
+          "evidence": [
+            "AMFI Tier I Benchmark - CRISIL Hybrid 85+15 Conservative Index TRI"
+          ],
+          "searchHints": "What is the benchmark? benchmark index"
+        },
+        {
+          "key": "min-lumpsum",
+          "topic": "min_lumpsum",
+          "text": "Parag Parikh Conservative Hybrid Fund: the minimum new purchase is ₹5000 and the minimum additional purchase is ₹1000.",
+          "evidence": [
+            "New Purchase: ₹ 5000 and in multiples of ₹ 1 thereafter.",
+            "Additional Purchase: ₹ 1000 and in multiples of ₹ 1 thereafter."
+          ],
+          "searchHints": "What is the minimum investment? lump sum"
+        },
+        {
+          "key": "allotment",
+          "topic": "launch",
+          "text": "Parag Parikh Conservative Hybrid Fund: the allotment date was May 26, 2021.",
+          "evidence": [
+            "Allotment Date - May 26, 2021"
+          ],
+          "searchHints": "When was the fund launched? start date"
+        },
+        {
+          "key": "managers",
+          "topic": "fund_manager",
+          "text": "Parag Parikh Conservative Hybrid Fund: the fund managers are Rajeev Thakkar, Raunak Onkar, Raj Mehta, Rukun Tarachandani, Tejas Soman and Mansi Kariya.",
+          "evidence": [
+            "Fund Manager - Mr. Rajeev Thakkar",
+            "Mr. Rajeev Thakkar",
+            "Mr. Raunak Onkar",
+            "Mr. Raj Mehta",
+            "Mr. Rukun Tarachandani",
+            "Mr. Tejas Soman",
+            "Ms. Mansi Kariya"
+          ],
+          "searchHints": "Who is the fund manager? who manages the fund"
+        }
+      ]
+    },
+    {
+      "title": "PPFAS one-pager: Parag Parikh Liquid Fund",
+      "url": "https://amc.ppfas.media/documents/one-pager-pplf-09122026.pdf?09122026",
+      "lastUpdatedOn": "2026-11-30",
+      "dateBasis": "stated in the source",
+      "schemes": [
+        "Parag Parikh Liquid Fund"
+      ],
+      "passages": [
+        {
+          "key": "benchmark",
+          "topic": "benchmark",
+          "text": "Parag Parikh Liquid Fund: the AMFI Tier I benchmark is CRISIL Liquid Debt A-I Index.",
+          "evidence": [
+            "AMFI Tier I Benchmark - CRISIL Liquid Debt A-I Index"
+          ],
+          "searchHints": "What is the benchmark? benchmark index"
+        },
+        {
+          "key": "lock-in",
+          "topic": "lock_in",
+          "text": "Parag Parikh Liquid Fund: there is no lock-in period.",
+          "evidence": [
+            "No lock-in period."
+          ],
+          "searchHints": "What is the lock-in period?"
+        },
+        {
+          "key": "min-lumpsum",
+          "topic": "min_lumpsum",
+          "text": "Parag Parikh Liquid Fund: the minimum investment is Rs. 5,000 and in multiple of Re. 1 thereafter.",
+          "evidence": [
+            "Min Investment - Rs. 5,000 and in multiple of Re. 1 thereafter"
+          ],
+          "searchHints": "What is the minimum investment? lump sum"
+        },
+        {
+          "key": "allotment",
+          "topic": "launch",
+          "text": "Parag Parikh Liquid Fund: the allotment date was May 11, 2018.",
+          "evidence": [
+            "Allotment Date - May 11, 2018"
+          ],
+          "searchHints": "When was the fund launched? start date"
+        }
+      ]
+    }
+  ]
+}

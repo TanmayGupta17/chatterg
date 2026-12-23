@@ -1,0 +1,8 @@
+fastapi==0.168.4
+chromadb==1.5.9
+# chromadb and chatterg/search.py use the pre-1.0 tokenizers interface
+tokenizers==0.23.3
+onnxruntime==1.32.0
+numpy==2.5.5
+httpx==0.29.0
+vercel-blob==0.6.6
